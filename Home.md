@@ -116,8 +116,8 @@
 > 参考[http://blog.chinaunix.NET/uid-26672038-id-4112229.html](http://blog.chinaunix.NET/uid-26672038-id-4112229.html)
 
 * AMD（Modules/Asynchronous-Definition）、CMD（Common Module Definition）规范区别？
-> 1. 对于依赖的模块，AMD 是提前执行，CMD 是延迟执行。不过 RequireJS 从 2.0 开始，也改成可以延迟执行（根据写法不同，处理方式不同）。CMD 推崇 as lazy as possible.
-2. CMD 推崇依赖就近，AMD 推崇依赖前置。
+> (1) 对于依赖的模块，AMD 是提前执行，CMD 是延迟执行。不过 RequireJS 从 2.0 开始，也改成可以延迟执行（根据写法不同，处理方式不同）。CMD 推崇 as lazy as possible.
+(2)CMD 推崇依赖就近，AMD 推崇依赖前置。
 
 * requireJS的核心原理是什么？（如何动态加载的？如何避免多次加载的？如何 缓存的？）
 
@@ -165,8 +165,7 @@
 > jQuery核心中, 有一组队列控制方法, 这组方法由queue()/dequeue()/clearQueue()三个方法组成, 它对需要连续按序执行的函数的控制可以说是简明自如, 主要应用于animate ()方法, ajax以及其他要按时间顺序执行的事件中
 
 * 谈一下Jquery中的bind(),live(),delegate(),on()的区别？
-> jQuery核心中, 有一组队列控制方法, 这组方法由queue()/dequeue()/clearQueue()三个方法组成, 它对需要连续按序执行的函数的控制可以说是简明自如, 主要应用于animate ()方法, ajax以及其他要按时间顺序执行的事件中.
-谈一下Jquery中的bind(),live(),delegate(),on()的区别？－－>bind(type,[data],fn) 为每个匹配元素的特定事件绑定事件处理函数
+> bind(type,[data],fn) 为每个匹配元素的特定事件绑定事件处理函数
 `$("a").bind("click",function(){alert("ok");});`
 live(type,[data],fn) 给所有匹配的元素附加一个事件处理函数，即使这个元素是以后再添加进来的
 `$("a").live("click",function(){alert("ok");});`
