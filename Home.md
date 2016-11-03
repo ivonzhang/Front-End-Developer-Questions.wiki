@@ -58,30 +58,66 @@
 > use strict是一种ECMAscript 5 添加的（严格）运行模式,这种模式使得 Javascript 在更严格的条件下运行,使JS编码更加规范化的模式,消除Javascript语法的一些不合理、不严谨之处，减少一些怪异行为。目前支持的浏览器为IE10+，Firefox 4+，Safari 5.1+和Chrome。默认支持的糟糕特性都会被禁用，比如不能用with，也不能在意外的情况下给全局变量赋值全局变量的显示声明,函数必须声明在顶层，不允许在非函数代码块内声明函数,arguments.callee也不允许使用；消除代码运行的一些不安全之处，保证代码运行的安全,限制函数中的arguments修改，严格模式下的eval函数的行为和非严格模式的也不相同;提高编译器效率，增加运行速度；为未来新版本的Javascript标准化做铺垫。
 
 * 如何判断一个对象是否属于某个类？
+> 使用instanceof 即if(p instanceof Person){alert('yes');} ；判断数据类型则用typeof
 
 * new操作符具体干了什么呢?
+> 1、创建一个空对象，并且 this 变量引用该对象，同时还继承了该函数的原型。p._proto_ = Base.prototype;
+2、属性和方法被加入到 this 引用的对象中。Base.call(p/this)
+3、新创建的对象由 this 所引用，并且最后隐式的返回 this 。
 
 * 用原生JavaScript的实现过什么功能吗？
+> 做过一些插件：图片轮播
 
-* Javascript中，有一个函数，执行时对象查找时，永远不会去查找原型，这个函数是？
+* Javascript中，有一个函数，执行对象查找时，永远不会去查找原型，这个函数是？
+> Object.hasOwnProperty(proName)，用于检查对象是否含有某个属性。
 
 * 对JSON的了解？
+> 一种数据格式；常用两个函数：JSON.parse(str)（讲str变为json对象）;JSON.stringify(obj)则与前面相反;
 
 * [].forEach.call($$("*"),function(a){ a.style.outline="1px solid #"+(~~(Math.random()*(1<<24))).toString(16) }) 能解释一下这段代码的意思吗？
+> 获取页面中所有的元素，然后遍历每个元素，为元素的style属性增加一个颜色边框。
 
 * js延迟加载的方式有哪些？
+> defer和async属性、动态创建DOM方式（用得最多）、按需异步载入js。注：（setTimeOut（js，time））
 
 * Ajax 是什么? 如何创建一个Ajax？
+> ajax的全称：Asynchronous Javascript And XML。所谓异步，在这里简单地解释就是：向服务器发送请求的时候，我们不必等待结果，而是可以同时做其他的事情，等到有了结果它自己会根据设定进行后续操作，与此同时，页面是不会发生整页刷新的，提高了用户体验
 
 * 同步和异步的区别?
+> 同步强调的是顺序性.谁先谁后.异步则不存在这种顺序性.同步：浏览器访问服务器请求，用户看得到页面刷新，重新发请求,等请求完，页面刷新，新内容出现，用户看到新内容,进行下一步操作。异步：浏览器访问服务器请求，用户正常操作，浏览器后端进行请求。等请求完，页面不刷新，新内容也会出现，用户看到新内容。
 
 * 如何解决跨域问题?
+> jsonp,CORS
+> Ajax注意点：
+       HTTP请求过程：1.建立TCP连接。2.Web浏览器向Web服务器发送请求命令。3.Web浏览器发送请求头信息。4.Web服务器应答。5.Web服务器发送应答头信息。6.Web服务器向浏览器发送数据。7.Web服务器关闭TCP连接。
+　　 HTTP请求内容：1.HTTP请求的方法或动作。2.正在请求的URL。3.请求头，包含一些客户端环境信息。4.请求体，客户提交的查询字符串信息和表单信息。
+　　GET 信息获取，使用URL传递参数，发送信息数量限制在2000字符内。获取的数据存放在cache中。
+    POST 信息修改，对发送信息数量无限制。用send(data)，注意头文件setRequestHeader。
+        `request.onreadystatechange = function(){`
+                   `if(request.readyState ==4){`
+                            `if(request.status == 200){`
+                                 `document.getElementById("searchResult").innerHTML =                                   `
+                                               `request.responseText;`
+                                               `}else{ alert("发生错误："＋request.status);}`
+                                                                `}`
+                                                                 `}`
+　　HTTP状态码（status）： 1XX：信息类，表示收到Web浏览器请求，正在进一步的处理中。
+                         2XX：成功，表示用户请求被正确接收，理解和处理。
+　　　　　　　　　         3XX：重定向，表示请求没有成功，客户必须采取进一步的动作。
+                         4XX：客户端错误，表示客户端提交的请求有错误。
+　　　　　　　　　         5XX：服务器错误，表示服务器不能完成对请求的处理。
+　　readyState属性：0:请求未初始化；1:服务器连接已建立。2:请求已接收。3:请求处理中。4:请求完成。
+　　JSON采用键值对来编写。json的长度和xml格式化比起来很短小。json读写的速度更快。json可以用js内建的方法直接解析，转换成js对象。
 
 * 页面编码和被请求的资源编码如果不一致如何处理？
+> 若请求的资源编码，如外引js文件编码与页面编码不同。可根据外引资源编码方式定义为charset="utf-8"或"gbk"。
 
 * 模块化开发怎么做？
+> 参考[http://blog.chinaunix.NET/uid-26672038-id-4112229.html](http://blog.chinaunix.NET/uid-26672038-id-4112229.html)
 
 * AMD（Modules/Asynchronous-Definition）、CMD（Common Module Definition）规范区别？
+> 1. 对于依赖的模块，AMD 是提前执行，CMD 是延迟执行。不过 RequireJS 从 2.0 开始，也改成可以延迟执行（根据写法不同，处理方式不同）。CMD 推崇 as lazy as possible.
+2. CMD 推崇依赖就近，AMD 推崇依赖前置。
 
 * requireJS的核心原理是什么？（如何动态加载的？如何避免多次加载的？如何 缓存的？）
 
@@ -92,14 +128,18 @@
 * ECMAScript6 怎么写class么，为什么会出现class这种东西?
 
 * 异步加载的方式有哪些？
+> 1.defer（IE）。2.async（HTML5属性）。3.创建script，插入DOM中，加载完毕后callBack。
 
 * documen.write和 innerHTML的区别?
 
 * DOM操作——怎样添加、移除、移动、复制、创建和查找节点?
+> createDocumentFragment();createElement();createTextDode();appendChild();removeChild().
 
 * .call() 和 .apply() 的含义和区别？
+> 这两个方法是属于function.prototype的方法属性。两个函数的目的都是为了借用别人的方法来调用,就像调用自己的一样。二者唯一的区别是调用方法格式不一样。`fun.call(this,a,b,c,d)`(this为当前对象，是未包含当前fun函数的对象，如此调用之后，this所指对象即拥有了fun函数，a,b,c,d是固有的属性)；而apply（）函数则是`fun.call(this,arguments)`(this的含义是相同的，关键是第二个参数arguments，这个是函数的固有属性，用来存放参数)。由此可见apply（）用于函数参数不确定的情况下使用。注意，this可替换成别的具体对象。
 
 * 数组和对象有哪些原生方法，列举一下？
+>LIFO 对应的push（）和pull（）；FIFO对应的shift（）和pop（）。重排序reverse（）和sort（）。toString（）。改变原数组的方法：pop()、push()、reverse()、shift()、sort()、splice()、unshift()；不改变原数组的方法：concat()、join()、slice()、toString()。
 
 * JS 怎么实现一个类。怎么实例化这个类
 
@@ -108,6 +148,7 @@
 * 如何编写高性能的Javascript？
 
 * 那些操作会造成内存泄漏？
+> 闭包、控制台日志、循环（在两个对象彼此引用且彼此保留时，就会产生一个循环）
 
 * JQuery的源码看过吗？能不能简单概况一下它的实现原理？
 
@@ -118,10 +159,25 @@
 * jQuery 的属性拷贝(extend)的实现原理是什么，如何实现深拷贝？
 
 * jquery.extend 与 jquery.fn.extend的区别？
+>jQuery.extend(): 把两个或者更多的对象合并到第一个当中。扩展静态方法；jQuery.fn.extend():把对象挂载到jQuery的prototype属性，来扩展一个新的jQuery实例方法。扩展实例方法；jQuery.extend()是直接用$调用，jQuery.fn.extend()是用$()调用，另外jQuery.extend()接收多个对象作为参数，如果只有一个参数，则把这个对象的属性方法附加到jQuery上，如果含有多个参数，则把后面的对象的属性和方法附加到第一个对象上
 
 * jQuery 的队列是如何实现的？队列可以用在哪些地方？
+> jQuery核心中, 有一组队列控制方法, 这组方法由queue()/dequeue()/clearQueue()三个方法组成, 它对需要连续按序执行的函数的控制可以说是简明自如, 主要应用于animate ()方法, ajax以及其他要按时间顺序执行的事件中
 
 * 谈一下Jquery中的bind(),live(),delegate(),on()的区别？
+> jQuery核心中, 有一组队列控制方法, 这组方法由queue()/dequeue()/clearQueue()三个方法组成, 它对需要连续按序执行的函数的控制可以说是简明自如, 主要应用于animate ()方法, ajax以及其他要按时间顺序执行的事件中.
+谈一下Jquery中的bind(),live(),delegate(),on()的区别？－－>bind(type,[data],fn) 为每个匹配元素的特定事件绑定事件处理函数
+`$("a").bind("click",function(){alert("ok");});`
+live(type,[data],fn) 给所有匹配的元素附加一个事件处理函数，即使这个元素是以后再添加进来的
+`$("a").live("click",function(){alert("ok");});`
+delegate(selector,[type],[data],fn) 指定的元素（属于被选元素的子元素）添加一个或多个事件处理程序，并规定当这些事件发生时运行的函数
+`$("#container").delegate("a","click",function(){alert("ok");})`
+`on(events,[selector],[data],fn)` 在选择元素上绑定一个或多个事件的事件处理函数
+差别：
+.bind()是直接绑定在元素上
+.live()则是通过冒泡的方式来绑定到元素上的。更适合列表类型的，绑定到document DOM节点上。和.bind()的优势是支持动态数据。
+.delegate()则是更精确的小范围使用事件代理，性能优于.live()
+.on()则是最新的1.9版本整合了之前的三种方式的新事件绑定机制
 
 * JQuery一个对象可以同时绑定多个事件，这是如何实现的？
 
