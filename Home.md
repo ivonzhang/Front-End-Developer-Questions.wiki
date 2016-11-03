@@ -100,31 +100,30 @@ undefined 表示这个值不存在。typeof（null）－object；typeof（undefi
 异步：浏览器访问服务器请求，用户正常操作，浏览器后端进行请求。等请求完，页面不刷新，新内容也会出现，用户看到新内容。
 
 * 如何解决跨域问题?
-> jsonp,CORS  
-> Ajax注意点：  
-       HTTP请求过程：1.建立TCP连接。2.Web浏览器向Web服务器发送请求命令。3.Web浏览器发送请求头信息。4.Web服务器应答。5.Web服务器发送应答头信息。6.Web服务器向浏览器发送数据。7.Web服务器关闭TCP连接。  
+  > jsonp,CORS  
+  > Ajax注意点：  
+  > HTTP请求过程：1.建立TCP连接。2.Web浏览器向Web服务器发送请求命令。3.Web浏览器发送请求头信息。4.Web服务器应答。5.Web服务器发>送  应答头信息。6.Web服务器向浏览器发送数据。7.Web服务器关闭TCP连接。  
 
-　　 HTTP请求内容：1.HTTP请求的方法或动作。2.正在请求的URL。3.请求头，包含一些客户端环境信息。4.请求体，客户提交的查询字符串信息和表单信息。   
+  >HTTP请求内容：1.HTTP请求的方法或动作。2.正在请求的URL。3.请求头，包含一些客户端环境信息。4.请求体，客户提交的查询字符串信息和表单信息。   
 
-　　GET 信息获取，使用URL传递参数，发送信息数量限制在2000字符内。获取的数据存放在cache中。  
-    POST 信息修改，对发送信息数量无限制。用send(data)，注意头文件setRequestHeader。  
-
-        `request.onreadystatechange = function(){`
+  >GET 信息获取，使用URL传递参数，发送信息数量限制在2000字符内。获取的数据存放在cache中。  
+  >POST 信息修改，对发送信息数量无限制。用send(data)，注意头文件setRequestHeader。  
+    ` request.onreadystatechange = function(){`
                    `if(request.readyState ==4){`
                             `if(request.status == 200){`
-                                 `document.getElementById("searchResult").innerHTML =                                   `
+                             `document.getElementById("searchResult").innerHTML =                                   ```
                                                `request.responseText;`
                                                `}else{ alert("发生错误："＋request.status);}`
                                                                 `}`
-                                                                 `}`  
-
-　　HTTP状态码（status）： 1XX：信息类，表示收到Web浏览器请求，正在进一步的处理中。  
-                         2XX：成功，表示用户请求被正确接收，理解和处理。  
-　　　　　　　　　         3XX：重定向，表示请求没有成功，客户必须采取进一步的动作。  
-                         4XX：客户端错误，表示客户端提交的请求有错误。  
-　　　　　　　　　         5XX：服务器错误，表示服务器不能完成对请求的处理。  
-　　readyState属性：0:请求未初始化；1:服务器连接已建立。2:请求已接收。3:请求处理中。4:请求完成。  
-　　JSON采用键值对来编写。json的长度和xml格式化比起来很短小。json读写的速度更快。json可以用js内建的方法直接解析，转换成js对象。  
+                                                                 `}  `  
+　HTTP状态码（status）:  
+       1XX：信息类，表示收到Web浏览器请求，正在进一步的处理中。    
+       2XX：成功，表示用户请求被正确接收，理解和处理。    
+　　　　3XX：重定向，表示请求没有成功，客户必须采取进一步的动作。    
+       4XX：客户端错误，表示客户端提交的请求有错误。    
+　　　　5XX：服务器错误，表示服务器不能完成对请求的处理。    
+　readyState属性：0:请求未初始化；1:服务器连接已建立。2:请求已接收。3:请求处理中。4:请求完成。  
+　JSON采用键值对来编写。json的长度和xml格式化比起来很短小。json读写的速度更快。json可以用js内建的方法直接解析，转换成js对象。  
 
 * 页面编码和被请求的资源编码如果不一致如何处理？
 > 若请求的资源编码，如外引js文件编码与页面编码不同。可根据外引资源编码方式定义为charset="utf-8"或"gbk"。
