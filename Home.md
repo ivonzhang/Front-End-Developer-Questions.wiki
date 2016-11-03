@@ -188,24 +188,24 @@ FIFO对应的shift（）和pop（）。
 扩展实例方法；jQuery.extend()是直接用$调用，jQuery.fn.extend()是用$()调用，另外jQuery.extend()接收多个对象作为参数，如果只有一个参数，则把这个对象的属性方法附加到jQuery上，如果含有多个参数，则把后面的对象的属性和方法附加到第一个对象上
 
 * jQuery 的队列是如何实现的？队列可以用在哪些地方？
-> jQuery核心中, 有一组队列控制方法, 这组方法由queue()/dequeue()/clearQueue()三个方法组成, 它对需要连续按序执行的函数的控制可以说是简明自如, 主要应用于animate ()方法, ajax以及其他要按时间顺序执行的事件中
+  > jQuery核心中, 有一组队列控制方法, 这组方法由queue()/dequeue()/clearQueue()三个方法组成, 它对需要连续按序执行的函数的控制可以说是简明自如, 主要应用于animate ()方法, ajax以及其他要按时间顺序执行的事件中
 
 * 谈一下Jquery中的bind(),live(),delegate(),on()的区别？
-> bind(type,[data],fn) 为每个匹配元素的特定事件绑定事件处理函数  
-`$("a").bind("click",function(){alert("ok");});`  
+  > bind(type,[data],fn) 为每个匹配元素的特定事件绑定事件处理函数  
+  >`$("a").bind("click",function(){alert("ok");});`  
 
-live(type,[data],fn) 给所有匹配的元素附加一个事件处理函数，即使这个元素是以后再添加进来的  
-`$("a").live("click",function(){alert("ok");});`  
+  >live(type,[data],fn) 给所有匹配的元素附加一个事件处理函数，即使这个元素是以后再添加进来的    
+  >`$("a").live("click",function(){alert("ok");});`    
 
-delegate(selector,[type],[data],fn) 指定的元素（属于被选元素的子元素）添加一个或多个事件处理程序，并规定当这些事件发生时运行的函数  
-`$("#container").delegate("a","click",function(){alert("ok");})`  
+  >delegate(selector,[type],[data],fn) 指定的元素（属于被选元素的子元素）添加一个或多个事件处理程序，并规定当这些事件发生时运行的  函数     
+  >`$("#container").delegate("a","click",function(){alert("ok");})`    
 
-`on(events,[selector],[data],fn)` 在选择元素上绑定一个或多个事件的事件处理函数  
-差别：  
-.bind()是直接绑定在元素上  
-.live()则是通过冒泡的方式来绑定到元素上的。更适合列表类型的，绑定到document DOM节点上。和.bind()的优势是支持动态数据。  
-.delegate()则是更精确的小范围使用事件代理，性能优于.live()   
-.on()则是最新的1.9版本整合了之前的三种方式的新事件绑定机制   
+  >`on(events,[selector],[data],fn)` 在选择元素上绑定一个或多个事件的事件处理函数    
+  >差别：   
+  >.bind()是直接绑定在元素上    
+  >.live()则是通过冒泡的方式来绑定到元素上的。更适合列表类型的，绑定到document DOM节点上。和.bind()的优势是支持动态数据。   
+  >.delegate()则是更精确的小范围使用事件代理，性能优于.live()     
+  >.on()则是最新的1.9版本整合了之前的三种方式的新事件绑定机制     
 
 * JQuery一个对象可以同时绑定多个事件，这是如何实现的？
 
